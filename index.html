@@ -9,6 +9,11 @@
  <script>!function (o, c) { var n = c.documentElement, t = " w-mod-"; n.className += t + "js", ("ontouchstart" in o || o.DocumentTouch && c instanceof DocumentTouch) && (n.className += t + "touch") }(window, document);</script>
  <script src="https://www.googletagmanager.com/gtag/js?id=UA-80316520-7"></script>
  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'UA-80316520-7', { 'anonymize_ip': false });</script>
+<style>
+  /* Reset native button look so the slider controls keep their existing styles */
+  :where(button.prev, button.next, button.dot) { border: 0; padding: 0; font: inherit; color: inherit; background: transparent; cursor: pointer; }
+  button.prev:focus-visible, button.next:focus-visible, button.dot:focus-visible { outline: 3px solid #1f69ff; outline-offset: 3px; }
+ </style>
 </head>
 <body class="body">
  <div class="hero">
@@ -32,13 +37,13 @@
  <div class="how-it-works-section">
   <div class="container">
    <div style="text-align:center;margin: 80px auto 15px;">
-    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-    <span class="dot" onclick="currentSlide(1)"></span>
-    <span class="dot" onclick="currentSlide(2)"></span>
-    <span class="dot" onclick="currentSlide(3)"></span>
-    <span class="dot" onclick="currentSlide(4)"></span>
+    <button type="button" class="prev" aria-label="Previous slide" onclick="plusSlides(-1)">&#10094;</button>
+    <button type="button" class="dot" aria-label="Show slide 1" onclick="currentSlide(1)"></button>
+    <button type="button" class="dot" aria-label="Show slide 2" onclick="currentSlide(2)"></button>
+    <button type="button" class="dot" aria-label="Show slide 3" onclick="currentSlide(3)"></button>
+    <button type="button" class="dot" aria-label="Show slide 4" onclick="currentSlide(4)"></button>
 
-    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    <button type="button" class="next" aria-label="Next slide" onclick="plusSlides(1)">&#10095;</button>
    </div>
    <div class="slideshow-container">
     <div class="mySlides fade">
@@ -92,9 +97,11 @@
    }
    for (i = 0; i < dots.length; i++) {
     dots[i].className = dots[i].className.replace(" active", "");
+    dots[i].removeAttribute("aria-current");
    }
    slides[slideIndex - 1].style.display = "block";
    dots[slideIndex - 1].className += " active";
+   dots[slideIndex - 1].setAttribute("aria-current", "true");
   }
  </script>
 </body>

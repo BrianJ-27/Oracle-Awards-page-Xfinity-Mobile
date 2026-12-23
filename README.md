@@ -60,6 +60,8 @@ function showSlides(n) {
 
 Each slide is a `.mySlides` block that also carries a `fade` class for its transition.
 
+The arrows and dots are real `<button>` elements with labels such as "Next slide" and "Show slide 2", and the active dot is marked with `aria-current`, so keyboard and screen reader users can work the slider too.
+
 ### Responsive layout
 
 The page uses a standard `width=device-width` viewport and Webflow's generated responsive styles, so the hero, intro copy and slider fit narrow screens.
@@ -84,7 +86,7 @@ The live page loads its stylesheet and images from Oracle Eloqua, so `index.html
 ## What this project shows
 
 - Taking a Webflow export and making it production ready inside an agency's hosting setup.
-- Writing a lightweight slider in plain JavaScript instead of adding a library.
+- Writing a lightweight, keyboard-accessible slider in plain JavaScript instead of adding a library.
 - Presenting email work in a polished, client-facing format.
 
 ---
